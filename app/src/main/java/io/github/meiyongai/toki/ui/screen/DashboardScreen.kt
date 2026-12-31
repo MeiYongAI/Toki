@@ -222,6 +222,10 @@ fun DashboardScreen(
         mutableStateOf(ConfigClient.getString(context, ImmersiveFullScreenHook.KEY_VIDEO_FIT_MODE, "center")!!)
     }
 
+    var isDoubleTapCommentEnabled by remember {
+        mutableStateOf(ConfigClient.getBoolean(context, "double_tap_comment_enabled"))
+    }
+
     // 12. 自动滚动解锁状态
     var isAutoScrollUnlockEnabled by remember {
         mutableStateOf(ConfigClient.getBoolean(context, AutoScrollHook.KEY_AUTO_SCROLL_UNLOCK))
@@ -522,6 +526,17 @@ fun DashboardScreen(
                 onModeChange = { mode ->
                     videoFitMode = mode
                     ConfigClient.putString(context, ImmersiveFullScreenHook.KEY_VIDEO_FIT_MODE, mode)
+                }
+            )
+
+            SwitchPreferenceItem(
+                shape = getGroupedShape(4, 7),
+                title = strings.getString(R.string.feature_double_tap_comment),
+                summary = strings.getString(R.string.feature_double_tap_comment_summary),
+                checked = isDoubleTapCommentEnabled,
+                onCheckedChange = { state ->
+                    isDoubleTapCommentEnabled = state
+                    ConfigClient.putBoolean(context, "double_tap_comment_enabled", state)
                 }
             )
 

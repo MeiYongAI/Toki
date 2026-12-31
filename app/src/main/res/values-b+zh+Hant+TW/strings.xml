@@ -313,4 +313,6 @@
     <string name="host_scan_done" formatted="false">"知道了"</string>
     <string name="video_fit_center" formatted="false">"置中"</string>
     <string name="video_fit_smart" formatted="false">"全螢幕沉浸"</string>
+    <string name="feature_double_tap_comment">雙擊開啟評論</string>
+    <string name="feature_double_tap_comment_summary">雙擊影片開啟留言區，而不是按讚</string>
 </resources>
