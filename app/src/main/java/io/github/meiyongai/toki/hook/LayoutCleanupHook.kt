@@ -30,6 +30,7 @@ object LayoutCleanupHook {
         if (previous != null && previous != element) gate.unbind(owners.getValue(previous), view)
         if (element != null) {
             bindings[view] = element
+            if (element == LayoutElement.COMMENT) DoubleTapCommentHook.registerCommentView(view)
             gate.bind(owners.getValue(element), view)
             gate.refresh(view)
         }

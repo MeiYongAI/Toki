@@ -141,6 +141,7 @@ class TokiModule : XposedModule() {
             "MusicUnlockHook" -> MusicUnlockHook.init(this, loader)
             "StatusBarHook" -> StatusBarHook.init(this, loader)
             "VideoDurationAlertHook" -> VideoDurationAlertHook.init(this, loader)
+            "DoubleTapCommentHook" -> DoubleTapCommentHook.init(this, loader)
             else -> error("没有功能安装契约：$feature")
         }
     }

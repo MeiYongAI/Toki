@@ -73,6 +73,31 @@ class LayoutOpacityGateTest {
         assertEquals(1f, transition(child), 0.001f)
     }
 
+    /** 完全透明时控件及子控件不可点击，恢复时还原原始状态而非写死。无参数、无返回。Callers: JUnit。 */
+    @Test fun fullyTransparentDisablesTouchAndRestoresSnapshot() {
+        val context = RuntimeEnvironment.getApplication()
+        val parent = FrameLayout(context).apply { isClickable = true }
+        val child = View(context).apply { isClickable = true; isLongClickable = true }
+        val plain = View(context)
+        parent.addView(child)
+        parent.addView(plain)
+        val gate = LayoutOpacityGate()
+        gate.bind(parent, LayoutGroup.SIDE)
+        gate.configure(factors(0f))
+        assertFalse(parent.isClickable)
+        assertFalse(child.isClickable)
+        assertFalse(child.isLongClickable)
+        gate.configure(factors(0.5f))
+        assertTrue(parent.isClickable)
+        assertTrue(child.isClickable)
+        assertTrue(child.isLongClickable)
+        assertFalse(plain.isClickable)
+        gate.configure(factors(0f))
+        gate.close()
+        assertTrue(parent.isClickable)
+        assertTrue(child.isClickable)
+    }
+
     /** 单独调节透明度也能安装布局功能；非法配置不得进入运行时。无参数、无返回。Callers: JUnit。 */
     @Test fun opacityAloneActivatesLayoutAndValidatesRange() {
         for (group in LayoutGroup.entries) {

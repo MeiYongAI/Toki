@@ -26,6 +26,7 @@ object ConfigSchema {
         "MusicUnlockHook" to listOf("music_unlock"),
         "StatusBarHook" to listOf("status_bar_hidden"),
         "VideoDurationAlertHook" to listOf("video_duration_alert_enabled"),
+        "DoubleTapCommentHook" to listOf("double_tap_comment_enabled"),
         "FeedFilterHook" to listOf("feed_remove_ads", "feed_remove_live", "feed_remove_image",
             "feed_filter_views_enabled", "feed_filter_likes_enabled", "feed_filter_duration_enabled",
             "feed_filter_keywords_enabled", "feed_remove_offline", "feed_remove_ai_generated",

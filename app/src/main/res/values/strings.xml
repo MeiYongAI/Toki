@@ -47,6 +47,8 @@
     <string name="feature_progress" formatted="false">"Always show progress bar"</string>
     <string name="feature_progress_summary" formatted="false">"Show it even on short videos"</string>
     <string name="feature_immersive" formatted="false">"Video display"</string>
+    <string name="feature_double_tap_comment" formatted="false">"Double-tap to open comments"</string>
+    <string name="feature_double_tap_comment_summary" formatted="false">"Double-tapping the video opens comments instead of liking"</string>
     <string name="feature_autoplay" formatted="false">"Enhanced auto scroll"</string>
     <string name="feature_autoplay_summary" formatted="false">"Unlock auto scroll in all video menus"</string>
     <string name="feature_status_bar" formatted="false">"Hide status bar"</string>
