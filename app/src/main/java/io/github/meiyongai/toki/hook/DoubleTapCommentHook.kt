@@ -268,7 +268,7 @@ object DoubleTapCommentHook {
                 module.trackHook(FEATURE, m, requiresConfiguration = false).intercept { chain ->
                     if (!enabled) return@intercept chain.proceed()
                     val root = activityRef?.get()?.window?.decorView
-                    val target = commentView?.get()
+                    val target = commentView?.get() ?: root?.let { findCommentView(it) }
                     HookRuntime.event(FEATURE, "宿主双击 $name comment=${target != null} desc=${target?.contentDescription}")
                     if (target != null && target.isAttachedToWindow) { target.post { clickDeep(target) }; null }
                     else chain.proceed()
